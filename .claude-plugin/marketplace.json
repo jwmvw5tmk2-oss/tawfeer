@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "tawfeer",
+  "description": "مهارة التوفير (Tawfeer): a verified-ledger compaction layer for long Claude Code sessions.",
+  "owner": {
+    "name": "jwmvw5tmk2-oss",
+    "url": "https://github.com/jwmvw5tmk2-oss"
+  },
+  "plugins": [
+    {
+      "name": "tawfeer",
+      "description": "مهارة التوفير: ضغط موثّق للمحادثات الطويلة بلا تلخيص ولا قيمة يكتبها نموذج. Must sit above AutoMode (prependPlugins).",
+      "source": "./plugins/tawfeer",
+      "category": "productivity"
+    },
+    {
+      "name": "automode-fable",
+      "description": "A Fable 5.2 rung on top of AutoMode: when AutoMode picks Opus at high effort or above, the request runs on Claude Fable 5.2.",
+      "source": "./plugins/automode-fable",
+      "category": "productivity"
+    }
+  ]
+}

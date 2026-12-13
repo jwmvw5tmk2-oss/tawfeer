@@ -1,0 +1,12 @@
+{
+  "name": "tawfeer",
+  "version": "0.1.3",
+  "description": "مهارة التوفير: ضغط موثّق للمحادثات الطويلة في Claude Code بلا تلخيص ولا قيمة يكتبها نموذج: دفتر موثّق، اختبار استرجاع، تسليم حرفي.",
+  "author": {
+    "name": "jwmvw5tmk2-oss",
+    "url": "https://github.com/jwmvw5tmk2-oss"
+  },
+  "repository": "https://github.com/jwmvw5tmk2-oss/tawfeer",
+  "license": "MIT",
+  "displayName": "مهارة التوفير"
+}

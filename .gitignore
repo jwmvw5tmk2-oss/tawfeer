@@ -1,0 +1,2 @@
+# A path built from an unset variable (undefined/...) is never part of the repo.
+undefined/

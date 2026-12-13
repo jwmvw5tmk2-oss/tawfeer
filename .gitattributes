@@ -1,0 +1,4 @@
+# Keep LF everywhere, also on Windows checkouts with core.autocrlf=true:
+# the skill test reads SKILL.md frontmatter with \n and fails on CRLF.
+* text=auto eol=lf
+*.zip binary

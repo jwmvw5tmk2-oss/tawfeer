@@ -1,0 +1,29 @@
+name: check
+
+# Runs on every pull request and on main. No secrets, read-only token, and pull_request (never
+# pull_request_target) so a fork's code can't reach anything private.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Unit tests
+        run: node --test plugins/*/hooks/*.test.mts plugins/*/scripts/*.test.mts skills/*.test.mts
+      - name: JSON manifests parse
+        run: |
+          for f in .claude-plugin/marketplace.json plugins/*/.claude-plugin/plugin.json plugins/*/hooks/hooks.json; do
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$f" || exit 1
+          done
